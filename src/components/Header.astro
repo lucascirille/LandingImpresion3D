@@ -1,0 +1,84 @@
+---
+/*
+  Header Component
+  - Contains logo and navigation links.
+  - Responsive design (simplified for this iteration, but structured for expansion).
+*/
+---
+
+<header class="header">
+  <div class="container header-content">
+    <a href="/" class="logo">
+      NeoPrint<span class="highlight">3D</span>
+    </a>
+    
+    <nav class="nav">
+      <ul class="nav-list">
+        <li><a href="#products" class="nav-link">Productos</a></li>
+        <li><a href="#model-viewer" class="nav-link">Demo 3D</a></li>
+        <li><a href="#testimonials" class="nav-link">Testimonios</a></li>
+        <li><a href="#contact" class="btn btn-sm btn-primary">Cotizar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 0;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .highlight {
+    color: var(--color-primary);
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .nav-link {
+    color: var(--color-text);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .btn-sm {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .nav-list {
+      display: none; /* Mobile menu implementation omitted for brevity, but structure allows it */
+    }
+  }
+</style>

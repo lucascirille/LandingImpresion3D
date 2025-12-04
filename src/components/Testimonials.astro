@@ -1,0 +1,109 @@
+---
+/*
+  Testimonials Component
+  - Displays client reviews.
+  - Adds social proof.
+*/
+
+const testimonials = [
+  {
+    name: "Martín G.",
+    role: "Diseñador Industrial",
+    text: "La calidad de impresión es excelente. Me ayudaron a prototipar mi producto en tiempo récord.",
+    avatar: "M"
+  },
+  {
+    name: "Sofía L.",
+    role: "Arquitecta",
+    text: "Las maquetas quedaron increíbles. El nivel de detalle en la impresión de resina es sorprendente.",
+    avatar: "S"
+  },
+  {
+    name: "Lucas R.",
+    role: "Hobbyist",
+    text: "Excelente atención y asesoramiento. Me explicaron qué material usar para mi proyecto de drone.",
+    avatar: "L"
+  }
+];
+---
+
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Lo que dicen nuestros <span class="text-gradient">Clientes</span></h2>
+    </div>
+    
+    <div class="testimonials-grid">
+      {testimonials.map(t => (
+        <div class="testimonial-card">
+          <div class="avatar">{t.avatar}</div>
+          <p class="text">"{t.text}"</p>
+          <div class="author">
+            <h4>{t.name}</h4>
+            <span>{t.role}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .text-gradient {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .testimonial-card {
+    background: var(--color-surface);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-main);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+
+  .text {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+  }
+
+  .author h4 {
+    margin-bottom: 0.2rem;
+    color: #fff;
+  }
+
+  .author span {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+  }
+</style>

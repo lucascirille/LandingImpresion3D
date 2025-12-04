@@ -1,0 +1,139 @@
+---
+/*
+  Hero Component
+  - High impact introduction.
+  - Call to action.
+*/
+---
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="badge">Innovación en Impresión 3D</span>
+      <h1>Transformá tus ideas en <span class="text-gradient">Objetos Reales</span></h1>
+      <p>
+        Servicio profesional de impresión 3D en Argentina. 
+        Materiales de alta calidad, precisión milimétrica y tiempos de entrega rápidos.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Cotizar Proyecto</a>
+        <a href="#products" class="btn btn-outline">Ver Materiales</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Decorative elements or a static image fallback if 3D is heavy, 
+           but we will place the 3D viewer in a separate section for better performance loading -->
+      <div class="glow-circle"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 8rem 0 4rem;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--color-primary);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+  }
+
+  .text-gradient {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+
+  .btn-outline:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .hero-visual {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .glow-circle {
+    width: 400px;
+    height: 400px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.2;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s infinite alternate;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 0.2; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  @media (max-width: 768px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    
+    .hero p {
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+  }
+</style>

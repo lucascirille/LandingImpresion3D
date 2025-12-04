@@ -1,0 +1,124 @@
+---
+/*
+  ProductGrid Component
+  - Displays services/products in a grid layout.
+  - Uses cards with hover effects.
+*/
+
+const products = [
+  {
+    title: "Prototipado Rápido",
+    description: "Validá tus diseños con iteraciones rápidas y económicas en PLA o PETG.",
+    icon: "🚀"
+  },
+  {
+    title: "Piezas Finales",
+    description: "Producción de piezas funcionales en ABS o Nylon con alta resistencia mecánica.",
+    icon: "⚙️"
+  },
+  {
+    title: "Modelado 3D",
+    description: "Servicio de diseño y optimización de archivos para impresión.",
+    icon: "📐"
+  },
+  {
+    title: "Impresión en Resina",
+    description: "Detalle ultra-fino para joyería, miniaturas y odontología.",
+    icon: "💎"
+  }
+];
+---
+
+<section id="products" class="section products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Nuestros <span class="text-gradient">Servicios</span></h2>
+      <p>Soluciones integrales para cada etapa de tu proyecto.</p>
+    </div>
+    
+    <div class="grid">
+      {products.map(product => (
+        <div class="card">
+          <div class="card-icon">{product.icon}</div>
+          <h3>{product.title}</h3>
+          <p>{product.description}</p>
+          <a href="#contact" class="card-link">Saber más &rarr;</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .products-section {
+    background-color: var(--color-surface);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .text-gradient {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--color-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .card-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(0, 240, 255, 0.1), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+</style>

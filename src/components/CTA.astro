@@ -1,0 +1,83 @@
+---
+/*
+  CTA Component
+  - Final call to action before footer.
+*/
+---
+
+<section id="contact" class="section cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2>¿Listo para materializar tu idea?</h2>
+      <p>Contáctanos hoy mismo y recibí un presupuesto personalizado en menos de 24 horas.</p>
+      <form class="cta-form" onsubmit="event.preventDefault(); alert('Gracias por tu interés! Esto es una demo.');">
+        <input type="email" placeholder="Tu email" required />
+        <button type="submit" class="btn btn-primary">Empezar Ahora</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1631541909061-71e349d1f203?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    padding: 6rem 0;
+  }
+
+  .cta-content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .cta-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    color: #ddd;
+  }
+
+  .cta-form {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  input {
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: var(--font-sans);
+    width: 300px;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  @media (max-width: 768px) {
+    .cta-form {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    input {
+      width: 100%;
+    }
+    
+    .btn {
+      width: 100%;
+    }
+  }
+</style>

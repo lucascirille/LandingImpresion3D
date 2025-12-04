@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import Model3DViewer from '../components/Model3DViewer.jsx';
+import Testimonials from '../components/Testimonials.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+
+/*
+  Index Page
+  - Assembles all components.
+  - Passes client:load to interactive React components.
+*/
+---
+
+<BaseLayout title="NeoPrint 3D — Innovación en Impresión 3D">
+  <Header />
+  
+  <main>
+    <Hero />
+    
+    <ProductGrid />
+    
+    <section id="model-viewer" class="section viewer-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Experiencia <span class="text-gradient">Interactiva</span></h2>
+          <p>Explorá la calidad de nuestros modelos en 3D real.</p>
+        </div>
+        
+        <div class="viewer-container">
+          <!-- client:visible ensures it only loads when scrolled into view to save performance -->
+          <Model3DViewer client:visible />
+        </div>
+      </div>
+    </section>
+    
+    <Testimonials />
+    
+    <CTA />
+  </main>
+  
+  <Footer />
+</BaseLayout>
+
+<style>
+  .viewer-section {
+    background: linear-gradient(to bottom, var(--color-bg), var(--color-surface));
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .text-gradient {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .viewer-container {
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border-radius: 16px;
+  }
+</style>
